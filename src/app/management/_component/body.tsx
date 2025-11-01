@@ -1,5 +1,5 @@
 import { get } from "@/lib/session";
-import UsersEditor from "./users-editor";
+import UsersEditor from "@/app/management/_component/users-editor";
 import { UsersProvider } from "@/components/context/UsersContext";
 
 export default async function Body() {

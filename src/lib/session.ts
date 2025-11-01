@@ -3,7 +3,7 @@
 import { cookies } from 'next/headers';
 import { Session, SessionInput } from './session.type';
 
-const SESSION_COOKIE = 'user_session';
+const SESSION_COOKIE = `${process.env.NEXT_PUBLIC_USER_SESSION_NAME}`;
 const SESSION_HOURS = 60 * 60 * 2;
 
 function encode(session: Session): string {
@@ -65,6 +65,12 @@ export async function get() {
         return undefined;
     }
     return session;
+}
+
+export async function getDecoded() {
+    const cookie = (await cookies()).get(SESSION_COOKIE)?.value;
+    if (!cookie) return undefined;
+    return !cookie ? undefined : decode(cookie);
 }
 
 export async function invalidate() {

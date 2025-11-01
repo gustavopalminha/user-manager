@@ -28,7 +28,15 @@ This was not built to be a production app.
 
 ### Prerequisites
 
-Ensure you have one of the following package managers installed: **npm**, **yarn**, **pnpm**, or **bun**.
+Ensure you have one of the following package managers installed: **npm**, **yarn**, **pnpm**, or **bun**. Next topic for how to install them.
+
+Also, create an env file `.env` or `.env.local` with the following environment variables:
+
+```
+NEXT_PUBLIC_USER_SESSION_NAME="user_session"
+NEXT_PUBLIC_THEME_SESSION_NAME="portal_theme"
+REQRES_API_KEY="reqres-free-v1"
+```
 
 ### Installation
 

@@ -1,7 +1,7 @@
 "use server";
 
 import { activate, get } from "@/lib/session";
-import { LoginOutputSchemaType, loginSchema } from "./login.types";
+import { LoginOutputSchemaType, loginSchema } from "@/components/actions/login.types";
 import { redirect } from "next/navigation";
  
 export async function doLogin(initialState: LoginOutputSchemaType, formData: FormData) {

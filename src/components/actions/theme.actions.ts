@@ -2,7 +2,7 @@
 
 import { cookies } from "next/headers";
 
-const theme_cookie = 'portal_theme';
+const theme_cookie = `${process.env.NEXT_PUBLIC_THEME_SESSION_NAME}`;
 
 export async function set(theme: string) {
 	(await cookies()).set(theme_cookie, theme, {

@@ -1,7 +1,7 @@
 "use server";
 
 import { create } from "@/lib/session";
-import { SignupOutputSchemaType, signupSchema } from "./signup.types";
+import { SignupOutputSchemaType, signupSchema } from "@/components/actions/signup.types";
  
 export async function doSignup(initialState: SignupOutputSchemaType, formData: FormData) {
   const formValues = Object.fromEntries(formData.entries());

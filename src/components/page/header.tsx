@@ -3,9 +3,9 @@
 import { useTransition } from 'react';
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { useSession } from "../context/SessionContext";
-import { doLogoff } from '../actions/logoff.actions';
-import { useTheme } from '../context/ThemeContext';
+import { useSession } from "@/components/context/SessionContext";
+import { doLogoff } from '@/components/actions/logoff.actions';
+import { useTheme } from '@/components/context/ThemeContext';
 import { Moon, Sun } from 'lucide-react';
 
 export default function Header({ className = "" }: { className?: string }) {
