@@ -7,6 +7,7 @@ import React, {
   useTransition,
   ReactNode,
   useEffect,
+  useMemo,
 } from "react";
 import type { ReqResAPI, User } from "@/components/actions/users.types";
 import { get } from "@/components/actions/users.actions"; // your server action
@@ -49,23 +50,6 @@ export function UsersProvider({ children }: { children: ReactNode }) {
     });
   }, [data.page]);
 
-  const fetchPage = (newPage: number) => {
-    startTransition(async () => {
-      const result = await get({ page: newPage, per_page: 5 });
-      setData({
-        users: result.data,
-        page: result.page,
-        total: result.total_pages
-      });
-    });
-  };
-
-  const fetchNextPage = () => fetchPage(data.page + 1);
-
-  const fetchPreviousPage = () => fetchPage(Math.max(1, data.page - 1));
-  
-  const refresh = () => fetchPage(data.page);
-
   const removeUser = (id: number) => {
     startTransition(async () => {
       setData((prev) => ({
@@ -86,17 +70,39 @@ export function UsersProvider({ children }: { children: ReactNode }) {
     });    
   };
 
-  return (
-    <UsersContext.Provider
-      value={{
+  const output = useMemo(() => {
+
+   const fetchPage = (newPage: number) => {
+      startTransition(async () => {
+        const result = await get({ page: newPage, per_page: 5 });
+        setData({
+          users: result.data,
+          page: result.page,
+          total: result.total_pages
+        });
+      });
+    };
+
+    const fetchNextPage = () => fetchPage(data.page + 1);
+
+    const fetchPreviousPage = () => fetchPage(Math.max(1, data.page - 1));
+  
+    const refresh = () => fetchPage(data.page);
+
+    return {
         ...data,
         isLoading: isPending,
         fetchNextPage,
         fetchPreviousPage,
         refresh,
         removeUser,
-        updateUser,
-      }}
+        updateUser
+    }
+  },[data, isPending, startTransition])
+  
+  return (
+    <UsersContext.Provider
+      value={output}
     >
       {children}
     </UsersContext.Provider>
