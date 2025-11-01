@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -44,7 +44,7 @@ export default function LoginPage() {
 
         {/* Buttons */}
         <div className="flex items-center justify-between pt-4">
-          <Button type="submit">Submit</Button>
+          <Button type="submit" disabled={pending}>Submit</Button>
         </div>
 
         {/* Error message */}

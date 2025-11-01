@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useSession } from "../context/SessionContext";
 import { doLogoff } from '../actions/logoff.actions';
 import { useTheme } from '../context/ThemeContext';
-import { Heart, Moon, Smile, Sun } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 
 export default function Header({ className = "" }: { className?: string }) {
   const session = useSession();

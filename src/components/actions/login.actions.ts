@@ -1,10 +1,10 @@
 "use server";
 
 import { activate, get } from "@/lib/session";
-import { loginSchema } from "./login.types";
+import { LoginOutputSchemaType, loginSchema } from "./login.types";
 import { redirect } from "next/navigation";
  
-export async function doLogin(initialState: any, formData: FormData) {
+export async function doLogin(initialState: LoginOutputSchemaType, formData: FormData) {
     const formValues = Object.fromEntries(formData.entries());
     const validatedFields = loginSchema.safeParse(formValues);
 

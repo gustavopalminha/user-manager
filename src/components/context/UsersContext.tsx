@@ -47,7 +47,7 @@ export function UsersProvider({ children }: { children: ReactNode }) {
         total: result.total_pages
       });
     });
-  }, []);
+  }, [data.page]);
 
   const fetchPage = (newPage: number) => {
     startTransition(async () => {

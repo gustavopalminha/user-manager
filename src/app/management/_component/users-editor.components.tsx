@@ -27,7 +27,7 @@ export const EditTable = ({
   return (
     <>
      <div className="border rounded-md overflow-hidden">
-        <Table>
+        <Table id="users">
           <TableHeader>
             <TableRow>
               <TableHead>First Name</TableHead>
@@ -43,10 +43,10 @@ export const EditTable = ({
                 <TableCell>{user.last_name}</TableCell>
                 <TableCell>{user.email}</TableCell>
                 <TableCell className="text-right">
-                  <Button variant="ghost" size="icon" onClick={() => handleEdit(user)}>
+                  <Button data-test="edit" variant="ghost" size="icon" onClick={() => handleEdit(user)}>
                     <Pencil className="h-4 w-4" />
                   </Button>
-                  <Button variant="ghost" size="icon" onClick={() => handleDelete(user.id)}>
+                  <Button data-test="delete" variant="ghost" size="icon" onClick={() => handleDelete(user.id)}>
                     <Eraser className="h-4 w-4" />
                   </Button>
                 </TableCell>

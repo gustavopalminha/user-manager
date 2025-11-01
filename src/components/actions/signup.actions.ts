@@ -1,10 +1,9 @@
 "use server";
 
 import { create } from "@/lib/session";
-import { signupSchema } from "./signup.types";
-import { revalidatePath } from "next/cache";
+import { SignupOutputSchemaType, signupSchema } from "./signup.types";
  
-export async function doSignup(initialState: any, formData: FormData) {
+export async function doSignup(initialState: SignupOutputSchemaType, formData: FormData) {
   const formValues = Object.fromEntries(formData.entries());
   const validatedFields = signupSchema.safeParse(formValues);
   
@@ -19,11 +18,11 @@ export async function doSignup(initialState: any, formData: FormData) {
 
   try {
     await create({ username, password });
-  } catch (err: any) {
+  } catch {
     return {
-      error: "Failed to create user session",
+      error: 'Failed to create user session',
     }
   }
 
-  return { success: "Signup successfull. Please login." };
+  return { success: 'Signup successfull.'};
 }
