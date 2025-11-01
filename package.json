@@ -8,7 +8,6 @@
     "start": "next start",
     "lint": "eslint",
     "cypress:open": "cypress open",
-    "cypress:chrome": "cypress run --browser chrome",
     "cypress:headless": "cypress run --headless"
   },
   "dependencies": {

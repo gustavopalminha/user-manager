@@ -99,6 +99,7 @@ export const EditForm = ({
         <div className="mb-4">
           <label className="block text-sm font-medium mb-1">First Name</label>
           <input
+            name="username"
             type="text"
             value={formUser.first_name}
             onChange={(e) => setFormUser({ ...formUser, first_name: e.target.value })}
@@ -108,6 +109,7 @@ export const EditForm = ({
         <div className="mb-4">
           <label className="block text-sm font-medium mb-1">Last Name</label>
           <input
+            name="password"
             type="text"
             value={formUser.last_name}
             onChange={(e) => setFormUser({ ...formUser, last_name: e.target.value })}
@@ -117,6 +119,7 @@ export const EditForm = ({
         <div className="mb-4">
           <label className="block text-sm font-medium mb-1">Email</label>
           <input
+            name="email"
             type="email"
             value={formUser.email}
             onChange={(e) => setFormUser({ ...formUser, email: e.target.value })}
