@@ -8,6 +8,7 @@ import React, {
   ReactNode,
   useEffect,
   useMemo,
+  useCallback,
 } from "react";
 import type { ReqResAPI, User } from "@/components/actions/users.types";
 import { get } from "@/components/actions/users.actions"; // your server action
@@ -50,25 +51,21 @@ export function UsersProvider({ children }: { children: ReactNode }) {
     });
   }, [data.page]);
 
-  const removeUser = (id: number) => {
-    startTransition(async () => {
-      setData((prev) => ({
-        ...prev,
-        users: prev.users.filter((user) => user.id !== id),
-      }));
-    });
-  };
-
-  const updateUser = (newUser: User) => {
-    startTransition(async () => {
-      setData((prev) => ({
-        ...prev,
-        users: prev.users.map((user) =>
-          user.id === newUser.id ? newUser : user
-        ),
-      }));
-    });    
-  };
+  const removeUser = useCallback((id: number) => {
+    setData((prev) => ({
+      ...prev,
+      users: prev.users.filter((user) => user.id !== id),
+    }));
+  },[]);
+  
+  const updateUser = useCallback((newUser: User) => {
+    setData((prev) => ({
+      ...prev,
+      users: prev.users.map((user) =>
+        user.id === newUser.id ? newUser : user
+      ),
+    }));
+  },[]);
 
   const output = useMemo(() => {
 
@@ -98,7 +95,7 @@ export function UsersProvider({ children }: { children: ReactNode }) {
         removeUser,
         updateUser
     }
-  },[data, isPending, startTransition])
+  },[data, isPending, removeUser, updateUser])
   
   return (
     <UsersContext.Provider

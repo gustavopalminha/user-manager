@@ -1,6 +1,6 @@
 "use client";
-import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
-import {get, set} from "@/components/actions/theme.actions";
+import React, { createContext, useContext, useState, ReactNode } from "react";
+import {set} from "@/components/actions/theme.actions";
 
 interface ThemeContextType {
   theme: string | undefined;
@@ -9,15 +9,14 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<string | undefined>(undefined);
+type ThemeProviderProps = {
+  children: ReactNode;
+  currentTheme: string;
+}
 
-  useEffect(() => {
-    (async () => {
-      const value = await get();
-      setThemeState(value);
-    })();
-  }, []);
+export function ThemeProvider({ children, currentTheme }: ThemeProviderProps) {
+  const [theme, setThemeState] = useState<ThemeProviderProps['currentTheme']>(currentTheme);
+
 
   const setTheme = async (newTheme: string) => {
     await set(newTheme);

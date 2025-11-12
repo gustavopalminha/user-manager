@@ -29,14 +29,14 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const session = await getSession();
-  const theme = await getTheme();
+  const theme = await getTheme() ?? 'ligth';
   return (
     <html lang="en" className={theme}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen bg-background text-foreground`}
       >
         <SessionProvider currentSession={session}>
-          <ThemeProvider>
+          <ThemeProvider currentTheme={theme}>
             <Header className="flex-shrink-0" />
           </ThemeProvider>
 

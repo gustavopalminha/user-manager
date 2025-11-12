@@ -1,7 +1,7 @@
 
 export type getInput = {
-    page: number
-    per_page: number
+    page?: number
+    per_page?: number
 }
 
 export type User = {
